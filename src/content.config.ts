@@ -38,11 +38,26 @@ const projects = defineCollection({
 			cover: image().optional(),
 			/** Required with `cover`: describes the image for screen readers. */
 			coverAlt: z.string().optional(),
+			/** One line under the cover when it is shown with a gallery: what it shows and why it matters. */
+			coverCaption: z.string().optional(),
+			/**
+			 * More pictures after the cover: at most 2, so a project has 3 pictures in all.
+			 * The images are shared by every locale; `alt` and `caption` are translated.
+			 */
+			gallery: z
+				.array(z.object({ image: image(), alt: z.string().min(1), caption: z.string().min(1) }))
+				.max(2)
+				.optional(),
 			translationStatus,
-		}).refine((data) => !data.cover || data.coverAlt, {
-			message: 'A project with a cover image needs coverAlt text.',
-			path: ['coverAlt'],
-		}),
+		})
+			.refine((data) => !data.cover || data.coverAlt, {
+				message: 'A project with a cover image needs coverAlt text.',
+				path: ['coverAlt'],
+			})
+			.refine((data) => !data.gallery?.length || data.cover, {
+				message: 'A gallery needs a cover: the cover is the first picture.',
+				path: ['gallery'],
+			}),
 });
 
 const experience = defineCollection({

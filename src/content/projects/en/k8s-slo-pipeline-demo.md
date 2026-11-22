@@ -7,6 +7,14 @@ date: "2026-11"
 repo: https://github.com/santinocc/k8s-slo-pipeline-demo
 cover: ../../../assets/projects/k8s-grafana-dashboard.png
 coverAlt: "Grafana dashboard for the SLO: 100% availability, full error budget, zero burn rate and no alerts firing, with charts of request rate, latency, and API replicas."
+coverCaption: "The SLO dashboard when healthy: full availability, full error budget, no alerts."
+gallery:
+  - image: ../../../assets/projects/k8s-alert-firing.png
+    alt: "The same Grafana dashboard during a failure: availability 75.4%, error budget remaining below zero, burn rate 24.6 times, one SLO alert firing, and charts of errors, latency and replicas."
+    caption: "The same dashboard with errors injected: the error budget is gone, the burn rate is 24.6 times the allowed, and the alert fires."
+  - image: ../../../assets/projects/k8s-slo-rules-code.png
+    alt: "Prometheus alert rules in YAML: a fast burn alert on the 1 hour and 5 minute error ratios at 14.4 times the budget rate, and a slow one on the 6 hour and 30 minute ratios at 6 times."
+    caption: "Two burn-rate alerts, each needing a long and a short window to agree: 14.4 times over 1 hour and 5 minutes pages, 6 times over 6 hours and 30 minutes opens a ticket."
 translationStatus: approved
 ---
 

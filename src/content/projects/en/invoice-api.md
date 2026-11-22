@@ -7,6 +7,14 @@ date: "2026-11"
 repo: https://github.com/santinocc/invoice-api
 cover: ../../../assets/projects/invoice-api-reconcile.png
 coverAlt: "Terminal output from the running service: three invoices with subtotal, tax and total in yen, and a reconcile response that sorts four bank payments into matched, ambiguous and unmatched."
+coverCaption: "The running service: three invoices with tax in whole yen, and a reconcile response that sorts four bank payments."
+gallery:
+  - image: ../../../assets/projects/invoice-api-tax-code.png
+    alt: "Go code of CalculateTotals: the line amounts are summed per tax rate, and the tax is then computed once for each rate with integer division."
+    caption: "Tax is rounded down once per tax rate on each invoice, as qualified invoices require, not line by line."
+  - image: ../../../assets/projects/invoice-api-reconcile-code.png
+    alt: "Go code of the second pass of Suggest: a switch on the number of candidate invoices sends each bank payment to unmatched, matched or ambiguous."
+    caption: "Each payment is matched, unmatched or ambiguous. When two payments claim one invoice, it is reported as ambiguous, not guessed."
 translationStatus: approved
 ---
 

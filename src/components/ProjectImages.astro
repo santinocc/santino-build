@@ -1,0 +1,203 @@
+---
+/**
+ * The pictures of one project: a small logo for a square cover, otherwise thumbnails
+ * (the cover first, then the gallery) that each open full size in a popover.
+ */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+type Picture = { image: ImageMetadata; alt: string; caption?: string };
+
+interface Props {
+	entryId: string;
+	title: string;
+	cover?: ImageMetadata;
+	coverAlt?: string;
+	coverCaption?: string;
+	gallery?: Picture[];
+	/** Translated interface strings, passed in by the page. */
+	enlargeLabel: string;
+	closeLabel: string;
+}
+
+const { entryId, title, cover, coverAlt, coverCaption, gallery = [], enlargeLabel, closeLabel } = Astro.props;
+
+const pictures: Picture[] = [
+	...(cover ? [{ image: cover, alt: coverAlt ?? '', caption: coverCaption }] : []),
+	...gallery,
+];
+// Square images are logos (Chefini, Sapore): show them small, with no popover.
+const isLogo = cover !== undefined && cover.width === cover.height && gallery.length === 0;
+const idBase = `full-${entryId.replace('/', '-')}`;
+---
+
+{
+	isLogo && cover && (
+		<Image
+			class="logo"
+			src={cover}
+			alt={coverAlt ?? ''}
+			widths={[320, 640]}
+			sizes="(max-width: 360px) 100vw, 20rem"
+		/>
+	)
+}
+
+{
+	!isLogo && pictures.length > 0 && (
+		<ul class:list={['pictures', { single: pictures.length === 1 }]}>
+			{pictures.map((picture, i) => (
+				<li>
+					<figure>
+						{/* Popover API: the browser opens and closes it, with no JavaScript. */}
+						<button
+							type="button"
+							class="thumb-button"
+							popovertarget={`${idBase}-${i}`}
+							aria-label={`${enlargeLabel}: ${picture.caption ?? title}`}
+						>
+							<Image
+								class="thumb"
+								src={picture.image}
+								alt={picture.alt}
+								widths={[320, 640]}
+								sizes="(max-width: 480px) 100vw, 14rem"
+							/>
+						</button>
+						{picture.caption && <figcaption>{picture.caption}</figcaption>}
+					</figure>
+					<div id={`${idBase}-${i}`} popover class="lightbox">
+						<button type="button" class="close" popovertarget={`${idBase}-${i}`} popovertargetaction="hide">
+							{closeLabel}
+						</button>
+						{/* Hidden until opened, so the lazy full-size image loads only on click. */}
+						<Image
+							src={picture.image}
+							alt={picture.alt}
+							loading="lazy"
+							width={picture.image.width}
+							height={picture.image.height}
+						/>
+						{picture.caption && <p class="lightbox-caption">{picture.caption}</p>}
+					</div>
+				</li>
+			))}
+		</ul>
+	)
+}
+
+<style>
+	.logo {
+		display: block;
+		width: 100%;
+		max-width: 6rem;
+		height: auto;
+		margin-top: 1rem;
+		border: 1px solid var(--color-border);
+		border-radius: 0.5rem;
+	}
+
+	/* Up to three thumbnails side by side; one column on a phone. */
+	.pictures {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+		gap: 1rem;
+		margin: 1rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	/* A lone cover keeps its own shape and the size it always had. */
+	.pictures.single {
+		grid-template-columns: minmax(0, 20rem);
+	}
+
+	figure {
+		margin: 0;
+	}
+
+	figcaption,
+	.lightbox-caption {
+		margin: 0.375rem 0 0;
+		font-size: 0.8125rem;
+		line-height: 1.4;
+	}
+
+	figcaption {
+		color: var(--color-muted);
+	}
+
+	/* A thumbnail that opens the full-size image. */
+	.thumb-button {
+		display: block;
+		width: 100%;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		background: none;
+		cursor: zoom-in;
+	}
+
+	.thumb-button:focus-visible {
+		outline: 2px solid currentColor;
+		outline-offset: 3px;
+		border-radius: 0.5rem;
+	}
+
+	.thumb {
+		display: block;
+		width: 100%;
+		height: auto;
+		border: 1px solid var(--color-border);
+		border-radius: 0.5rem;
+	}
+
+	/* In a row the thumbnails share one shape, so the captions line up. The popover shows the whole image. */
+	.pictures:not(.single) .thumb {
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+		object-position: top left;
+	}
+
+	.lightbox {
+		width: fit-content;
+		max-width: 96vw;
+		max-height: 96vh;
+		padding: 0;
+		border: 0;
+		background: transparent;
+		overflow: visible;
+	}
+
+	.lightbox::backdrop {
+		background: rgb(0 0 0 / 0.85);
+	}
+
+	.lightbox img {
+		display: block;
+		max-width: 96vw;
+		max-height: calc(96vh - 6rem);
+		width: auto;
+		height: auto;
+		border-radius: 0.5rem;
+	}
+
+	.lightbox-caption {
+		max-width: 60ch;
+		color: #fff;
+		font-size: 0.9375rem;
+	}
+
+	.lightbox .close {
+		display: block;
+		margin: 0 0 0.5rem auto;
+		padding: 0.375rem 0.875rem;
+		border: 1px solid rgb(255 255 255 / 0.5);
+		border-radius: 999px;
+		background: rgb(0 0 0 / 0.6);
+		color: #fff;
+		font: inherit;
+		font-size: 0.875rem;
+		cursor: pointer;
+	}
+</style>
