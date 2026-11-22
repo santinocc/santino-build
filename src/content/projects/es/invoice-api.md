@@ -7,6 +7,14 @@ date: "2026-11"
 repo: https://github.com/santinocc/invoice-api
 cover: ../../../assets/projects/invoice-api-reconcile.png
 coverAlt: "Salida de terminal del servicio en ejecución: tres facturas con subtotal, impuesto y total en yenes, y una respuesta de conciliación que clasifica cuatro pagos bancarios en coincidentes, ambiguos y sin coincidencia."
+coverCaption: "El servicio en ejecución: tres facturas con el impuesto en yenes enteros y una respuesta de conciliación que clasifica cuatro pagos bancarios."
+gallery:
+  - image: ../../../assets/projects/invoice-api-tax-code.png
+    alt: "Código en Go de CalculateTotals: los montos de las partidas se suman por tasa y el impuesto se calcula una sola vez por tasa con división entera."
+    caption: "El impuesto se redondea hacia abajo una sola vez por tasa en cada factura, como exigen las facturas calificadas, no línea por línea."
+  - image: ../../../assets/projects/invoice-api-reconcile-code.png
+    alt: "Código en Go de la segunda pasada de Suggest: un switch sobre el número de facturas candidatas envía cada pago bancario a sin coincidencia, coincidente o ambiguo."
+    caption: "Cada pago es coincidente, sin coincidencia o ambiguo. Cuando dos pagos apuntan a la misma factura, se reporta como ambiguo, no se adivina."
 translationStatus: draft
 ---
 

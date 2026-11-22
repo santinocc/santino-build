@@ -7,6 +7,14 @@ date: "2026-11"
 repo: https://github.com/santinocc/invoice-api
 cover: ../../../assets/projects/invoice-api-reconcile.png
 coverAlt: "稼働中のサービスのターミナル出力：小計・税額・合計（円）付きの請求書3件と、4件の入金を「一致」「曖昧」「不一致」に分類した照合（reconcile）の結果。"
+coverCaption: "稼働中のサービス：税額を円単位で示した請求書3件と、4件の入金を分類した照合（reconcile）の結果。"
+gallery:
+  - image: ../../../assets/projects/invoice-api-tax-code.png
+    alt: "GoのCalculateTotalsのコード：明細の金額を税率ごとに合計し、税率ごとに1回だけ整数の割り算で税額を計算している。"
+    caption: "税額は、適格請求書の要件どおり、明細ごとではなく請求書ごとに税率ごとに1回だけ切り捨てます。"
+  - image: ../../../assets/projects/invoice-api-reconcile-code.png
+    alt: "GoのSuggest関数の2回目の処理のコード：候補の請求書の数による switch で、各入金を「不一致」「一致」「曖昧」に振り分けている。"
+    caption: "各入金は「一致」「不一致」「曖昧」のいずれかになります。2件の入金が同じ請求書を指す場合は、推測せず「曖昧」として返します。"
 translationStatus: draft
 ---
 

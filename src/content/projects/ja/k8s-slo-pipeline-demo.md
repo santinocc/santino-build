@@ -7,6 +7,14 @@ date: "2026-11"
 repo: https://github.com/santinocc/k8s-slo-pipeline-demo
 cover: ../../../assets/projects/k8s-grafana-dashboard.png
 coverAlt: "SLOのGrafanaダッシュボード：可用性100%、エラーバジェット残り100%、バーンレート0、発火中のアラートなし。リクエスト数、レイテンシ、APIレプリカ数のグラフ付き。"
+coverCaption: "正常時のSLOダッシュボード：可用性100%、エラーバジェットは満額、アラートなし。"
+gallery:
+  - image: ../../../assets/projects/k8s-alert-firing.png
+    alt: "障害中の同じGrafanaダッシュボード：可用性75.4%、エラーバジェット残りはマイナス、バーンレート24.6倍、SLOアラート1件が発火中。エラー、レイテンシ、レプリカ数のグラフ付き。"
+    caption: "エラーを注入した同じダッシュボード：エラーバジェットは尽き、バーンレートは許容値の24.6倍になり、アラートが発火します。"
+  - image: ../../../assets/projects/k8s-slo-rules-code.png
+    alt: "YAMLで書いたPrometheusのアラートルール：1時間と5分のエラー率が予算消費ペースの14.4倍を超えると発火する高速バーンのアラートと、6時間と30分のエラー率が6倍を超えると発火する低速バーンのアラート。"
+    caption: "バーンレートのアラートは2種類で、どちらも長い期間と短い期間の両方が超えたときだけ発火します。1時間と5分で14.4倍ならページ、6時間と30分で6倍ならチケットを作成します。"
 translationStatus: draft
 ---
 
