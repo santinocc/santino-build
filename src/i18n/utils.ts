@@ -5,12 +5,13 @@
 import { getAbsoluteLocaleUrl, getRelativeLocaleUrl } from 'astro:i18n';
 import { defaultLocale, locales, ui, type Locale, type UiKey } from './ui';
 
-/** The six pages from the sitemap, with their locale-neutral paths. */
+/** The pages from the sitemap, with their locale-neutral paths. */
 export const pages = {
 	home: '',
 	about: 'about/',
 	experience: 'experience/',
 	projects: 'projects/',
+	dsa: 'dsa/',
 	certifications: 'certifications/',
 	contact: 'contact/',
 } as const;

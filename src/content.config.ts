@@ -6,6 +6,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { dsaPatterns } from './lib/dsa';
 
 /** ja/es copy is machine-drafted and stays 'draft' until Santino approves it. */
 const translationStatus = z.enum(['draft', 'approved']);
@@ -105,6 +106,29 @@ const certifications = defineCollection({
 	}),
 });
 
+/**
+ * DSA practice problems. The Markdown body is the Python solution (one fenced code block);
+ * the code is the same in every locale, only the text fields are translated.
+ */
+const dsa = defineCollection({
+	loader: markdownIn('dsa'),
+	schema: z.object({
+		title: z.string(),
+		/** The problem in one or two sentences. */
+		problem: z.string(),
+		/** Which group the problem belongs to on the page. */
+		pattern: z.enum(dsaPatterns),
+		/** Position inside the whole page; keep it the same in every locale. */
+		order: z.number().int().positive(),
+		/** 1) The data structure or algorithm needed. */
+		needed: z.string(),
+		/** 2) Time and space complexity, each with its reason. */
+		time: z.string(),
+		space: z.string(),
+		translationStatus,
+	}),
+});
+
 /** Free-form page copy (Home, About): the Markdown body is the page text. */
 const pages = defineCollection({
 	loader: markdownIn('pages'),
@@ -122,4 +146,4 @@ const pages = defineCollection({
 	}),
 });
 
-export const collections = { projects, experience, education, certifications, pages };
+export const collections = { projects, experience, education, certifications, dsa, pages };

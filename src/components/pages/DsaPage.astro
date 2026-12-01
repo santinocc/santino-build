@@ -1,0 +1,166 @@
+---
+/**
+ * DSA page, shared by every locale: practice problems grouped by pattern.
+ * Each problem is an accordion (native <details>, no client JavaScript),
+ * closed by default so the page stays short.
+ */
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getLocale, useTranslations } from '../../i18n/utils';
+import { getLocalizedCollection } from '../../lib/content';
+import { dsaPatterns } from '../../lib/dsa';
+
+const locale = getLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+
+const entries = (await getLocalizedCollection('dsa', locale)).sort((a, b) => a.data.order - b.data.order);
+const problems = await Promise.all(
+	entries.map(async (entry) => ({ entry, Content: (await render(entry)).Content })),
+);
+
+const groups = dsaPatterns
+	.map((pattern) => ({ pattern, items: problems.filter(({ entry }) => entry.data.pattern === pattern) }))
+	.filter((group) => group.items.length > 0);
+
+const isDraft = entries.some((entry) => entry.data.translationStatus === 'draft');
+---
+
+<BaseLayout
+	title={t('nav.dsa')}
+	description={t('meta.dsa')}
+	draft={entries.length ? isDraft : undefined}
+>
+	<h1>{t('nav.dsa')}</h1>
+	<p class="intro">{t('dsa.intro')}</p>
+
+	{entries.length === 0 && <p>{t('page.comingSoon')}</p>}
+
+	{
+		groups.map((group) => (
+			<section aria-labelledby={`dsa-${group.pattern}`}>
+				<h2 id={`dsa-${group.pattern}`}>{t(`dsa.pattern.${group.pattern}`)}</h2>
+				{group.items.map(({ entry, Content }) => (
+					<details>
+						<summary>{entry.data.title}</summary>
+						<div class="body">
+							<p class="problem">{entry.data.problem}</p>
+							<h3>{t('dsa.needed')}</h3>
+							<p>{entry.data.needed}</p>
+							<h3>{t('dsa.complexity')}</h3>
+							<ul>
+								<li>
+									<strong>{t('dsa.time')}:</strong> {entry.data.time}
+								</li>
+								<li>
+									<strong>{t('dsa.space')}:</strong> {entry.data.space}
+								</li>
+							</ul>
+							<h3>{t('dsa.solution')}</h3>
+							<Content />
+						</div>
+					</details>
+				))}
+			</section>
+		))
+	}
+</BaseLayout>
+
+<style>
+	.intro {
+		color: var(--color-muted);
+	}
+
+	section {
+		margin-top: 2.5rem;
+	}
+
+	h2 {
+		margin: 0 0 0.75rem;
+		font-size: 1.375rem;
+	}
+
+	details {
+		border-top: 1px solid var(--color-border);
+	}
+
+	details:last-of-type {
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	summary {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		min-height: 2.75rem;
+		padding-block: 0.5rem;
+		font-weight: 600;
+		cursor: pointer;
+		list-style: none;
+	}
+
+	summary::-webkit-details-marker {
+		display: none;
+	}
+
+	/* Chevron: points down when closed, up when open. */
+	summary::after {
+		content: '';
+		flex: none;
+		width: 0.5rem;
+		height: 0.5rem;
+		margin-right: 0.25rem;
+		border-right: 2px solid var(--color-muted);
+		border-bottom: 2px solid var(--color-muted);
+		transform: rotate(45deg);
+		transition: transform 0.15s;
+	}
+
+	details[open] > summary::after {
+		transform: rotate(-135deg);
+	}
+
+	summary:focus-visible {
+		outline: 2px solid var(--color-accent);
+		outline-offset: 2px;
+		border-radius: 2px;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		summary::after {
+			transition: none;
+		}
+	}
+
+	.body {
+		padding-bottom: 1rem;
+	}
+
+	.problem {
+		margin-top: 0;
+	}
+
+	h3 {
+		margin: 1.25rem 0 0.25rem;
+		font-size: 1rem;
+	}
+
+	.body p,
+	.body ul {
+		margin-block: 0.25rem;
+	}
+
+	.body ul {
+		padding-left: 1.25rem;
+	}
+
+	/* The code block comes from rendered Markdown, so it needs :global. */
+	.body :global(pre) {
+		margin: 0.5rem 0 0;
+		padding: 0.75rem 1rem;
+		overflow-x: auto;
+		border-radius: 6px;
+		font-size: 0.8125rem;
+		line-height: 1.5;
+	}
+</style>
