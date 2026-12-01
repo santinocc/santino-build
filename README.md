@@ -10,7 +10,7 @@ Personal portfolio of Santino Cervera, software engineer. A static site in Engli
 | 日本語 | `/santino-build/ja/` |
 | Español | `/santino-build/es/` |
 
-Each language has the same six pages: Home, About, Experience, Projects, Certifications, and Contact.
+Each language has the same seven pages: Home, About, Experience, Projects, DSA, Certifications, and Contact.
 
 ## Requirements
 
@@ -67,6 +67,7 @@ src/content/
 ├── experience/     one file per job
 ├── education/      one file per degree
 ├── projects/       one file per project
+├── dsa/            one file per DSA practice problem
 └── certifications/ one file per certification
     ├── en/
     ├── ja/
@@ -74,6 +75,8 @@ src/content/
 ```
 
 The same file name in `en/`, `ja/`, and `es/` is the same item in three languages. Every page must exist in all three languages, so add a new item to all three folders. The fields each file needs are defined in `src/content.config.ts`; a missing required field or a wrong value (such as a badly formatted date) fails the build with a message that names the file.
+
+A `dsa/` file holds the problem text in its front matter and the Python solution as the Markdown body (one fenced code block). Its `pattern` field picks the group on the DSA page, and `order` sets its position.
 
 Interface text (navigation, labels, buttons) is in `src/i18n/ui.ts`. A label that exists in English but is missing in Japanese or Spanish also fails the build.
 

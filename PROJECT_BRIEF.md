@@ -25,6 +25,7 @@ The site is a rebuild based on the content of https://santinocc.github.io/. It i
 | About | `/about/` | `/ja/about/` | `/es/about/` |
 | Experience | `/experience/` | `/ja/experience/` | `/es/experience/` |
 | Projects | `/projects/` | `/ja/projects/` | `/es/projects/` |
+| DSA | `/dsa/` | `/ja/dsa/` | `/es/dsa/` |
 | Certifications | `/certifications/` | `/ja/certifications/` | `/es/certifications/` |
 | Contact | `/contact/` | `/ja/contact/` | `/es/contact/` |
 
@@ -48,6 +49,8 @@ Each page exists in all three languages. The language switcher links to the same
 - Future projects, added as they are finished: Python (LLM tool), Kotlin (service), Go (CLI or service), Ruby on Rails (CRUD API)
 
 Each project entry has a short summary, the stack, the role, and links to the repository and a live demo if one exists.
+
+**DSA:** practice notes on classic data structures and algorithms problems, grouped by pattern. Each problem is an accordion item that shows the problem, the DSA needed, the time and space complexity with reasons, and a Python solution with the setup block marked. Questions from a company's interviews are not published.
 
 **Certifications:** the Anthropic Skilljar course certifications.
 
