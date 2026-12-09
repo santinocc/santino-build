@@ -1,5 +1,5 @@
 ---
-title: Invoice API
+title: GoのInvoice API
 summary: "PostgreSQLを使ったGoの請求書APIの学習プロジェクト。消費税を計算し、絞り込みとカーソルによるページングで請求書を一覧表示し、どの入金がどの請求書の支払いかを提案する。"
 stack: [Go, PostgreSQL, Docker Compose, GitHub Actions]
 role: 個人開発

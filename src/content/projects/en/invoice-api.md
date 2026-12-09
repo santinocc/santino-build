@@ -1,5 +1,5 @@
 ---
-title: Invoice API
+title: Invoice API in Go
 summary: "A learning project: an invoice API in Go on PostgreSQL. It calculates Japanese consumption tax, lists invoices with filters and cursor pagination, and suggests which bank payment pays which invoice."
 stack: [Go, PostgreSQL, Docker Compose, GitHub Actions]
 role: Solo developer

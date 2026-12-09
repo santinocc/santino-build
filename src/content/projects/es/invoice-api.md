@@ -1,5 +1,5 @@
 ---
-title: Invoice API
+title: Invoice API en Go
 summary: "Un proyecto de aprendizaje: una API de facturas en Go sobre PostgreSQL. Calcula el impuesto al consumo japonés, lista facturas con filtros y paginación por cursor, y sugiere qué pago bancario corresponde a qué factura."
 stack: [Go, PostgreSQL, Docker Compose, GitHub Actions]
 role: Desarrollador en solitario
