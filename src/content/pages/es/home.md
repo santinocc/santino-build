@@ -5,7 +5,7 @@ focusAreas:
   - "Desarrollo de aplicaciones con LLMs: la API de Claude, MCP y Claude Code"
   - "Full stack con TypeScript: React y React Native, Node.js"
   - "Identidad y pagos en Web3: World ID, ENS y Solidity"
-  - "Proyectos de aprendizaje, cada uno en un repositorio público: Go, Rust y GIS con imágenes satelitales (terminados), luego un asistente RAG en Python y un simulador de almacén en C++"
+  - "Proyectos de aprendizaje, cada uno en un repositorio público: Go, Rust y GIS con imágenes satelitales (terminados), luego un asistente RAG en Python para seguridad en construcción y un simulador de almacén en C++"
 translationStatus: draft
 ---
 

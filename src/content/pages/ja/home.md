@@ -5,7 +5,7 @@ focusAreas:
   - "LLMを使ったアプリケーション開発：Claude API、MCP、Claude Code"
   - "TypeScriptでのフルスタック開発：React、React Native、Node.js"
   - "Web3のIDと決済：World ID、ENS、Solidity"
-  - "学習プロジェクト（それぞれ公開リポジトリ）：Go、Rust、衛星画像のGIS（完了）、次にPythonのRAGアシスタント、C++の倉庫シミュレーター"
+  - "学習プロジェクト（それぞれ公開リポジトリ）：Go、Rust、衛星画像のGIS（完了）、次に建設安全のPython RAGアシスタント、C++の倉庫シミュレーター"
 translationStatus: draft
 ---
 
