@@ -1,8 +1,8 @@
 ---
 title: 建設現場フリートプランナー
-summary: "学習プロジェクト（Claude Duetと制作）：建設現場で複数のロボットが衝突せずに動くための経路計画を、C++17とROS 2ノードで作りました。各ロボットが自分の最短経路を取ると、出入口や資材置き場の間で衝突します。そこで、フリート全体をConflict-Based Search（CBS）で一緒に計画し、より速いベースラインと比較しました。"
+summary: "学習プロジェクト：建設現場で複数のロボットが衝突せずに動くための経路計画を、C++17とROS 2ノードで作りました。各ロボットが自分の最短経路を取ると、出入口や資材置き場の間で衝突します。そこで、フリート全体をConflict-Based Search（CBS）で一緒に計画し、より速いベースラインと比較しました。"
 stack: [C++17, CMake, GoogleTest, ROS 2 (Jazzy), RViz, GitHub Actions, Python（グラフ）]
-role: 個人開発（Claude Duetと制作）
+role: 個人開発
 date: "2026-12"
 repo: https://github.com/santinocc/construction-fleet-planner
 cover: ../../../assets/projects/construction-fleet-planner-demo.gif

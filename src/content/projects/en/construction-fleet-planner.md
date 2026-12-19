@@ -1,8 +1,8 @@
 ---
 title: Construction Fleet Planner
-summary: "A learning project, built with Claude Duet: collision-free path planning for a fleet of robots on a construction site, in C++17 with ROS 2 nodes. Robots that each take their own shortest path crash at doorways and between material stacks, so the fleet is planned together with Conflict-Based Search (CBS), and measured against a faster baseline."
+summary: "A learning project: collision-free path planning for a fleet of robots on a construction site, in C++17 with ROS 2 nodes. Robots that each take their own shortest path crash at doorways and between material stacks, so the fleet is planned together with Conflict-Based Search (CBS), and measured against a faster baseline."
 stack: [C++17, CMake, GoogleTest, ROS 2 (Jazzy), RViz, GitHub Actions, Python (charts)]
-role: Solo developer, built with Claude Duet
+role: Solo developer
 date: "2026-12"
 repo: https://github.com/santinocc/construction-fleet-planner
 cover: ../../../assets/projects/construction-fleet-planner-demo.gif

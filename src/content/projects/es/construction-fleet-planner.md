@@ -1,8 +1,8 @@
 ---
 title: Planificador de flota para obras
-summary: "Un proyecto de aprendizaje, hecho con Claude Duet: planificación de rutas sin colisiones para una flota de robots en una obra, en C++17 con nodos de ROS 2. Si cada robot toma su ruta más corta, chocan en las puertas y entre las pilas de material; por eso la flota se planifica junta con Conflict-Based Search (CBS) y se compara con una alternativa más rápida."
+summary: "Un proyecto de aprendizaje: planificación de rutas sin colisiones para una flota de robots en una obra, en C++17 con nodos de ROS 2. Si cada robot toma su ruta más corta, chocan en las puertas y entre las pilas de material; por eso la flota se planifica junta con Conflict-Based Search (CBS) y se compara con una alternativa más rápida."
 stack: [C++17, CMake, GoogleTest, ROS 2 (Jazzy), RViz, GitHub Actions, Python (gráficas)]
-role: Desarrollador en solitario, hecho con Claude Duet
+role: Desarrollador en solitario
 date: "2026-12"
 repo: https://github.com/santinocc/construction-fleet-planner
 cover: ../../../assets/projects/construction-fleet-planner-demo.gif
