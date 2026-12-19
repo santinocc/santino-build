@@ -67,9 +67,27 @@ const isDraft =
 				repo && { href: repo, label: t('projects.repo') },
 				showcase && { href: showcase, label: t('projects.showcase') },
 			].filter((link): link is { href: string; label: string } => Boolean(link));
+			// gitdiagram.com draws a diagram of any public GitHub repo: same path, other host.
+			const diagram = repo?.startsWith('https://github.com/')
+				? repo.replace('https://github.com/', 'https://gitdiagram.com/')
+				: undefined;
 			return (
 				<article aria-labelledby={`p-${entry.id}`}>
-					<h2 id={`p-${entry.id}`}>{title}</h2>
+					<div class="title-row">
+						<h2 id={`p-${entry.id}`}>{title}</h2>
+						{diagram && (
+							<a
+								class="diagram"
+								href={diagram}
+								target="_blank"
+								rel="noopener"
+								aria-label={`${t('projects.diagram')}: ${t('projects.diagramNote')}`}
+								title={t('projects.diagramNote')}
+							>
+								{t('projects.diagram')} <span aria-hidden="true">↗</span>
+							</a>
+						)}
+					</div>
 					<p class="meta">{[event, formatYearMonth(date, locale)].filter(Boolean).join(' · ')}</p>
 					<ProjectImages
 						entryId={entry.id}
@@ -154,6 +172,25 @@ const isDraft =
 	h2 {
 		margin: 0;
 		font-size: 1.375rem;
+	}
+
+	/* The title, with the diagram link at the right end; on a narrow screen the link wraps below. */
+	.title-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.25rem 1rem;
+	}
+
+	.diagram {
+		flex-shrink: 0;
+		padding: 0.125rem 0.625rem;
+		border: 1px solid var(--color-border);
+		border-radius: 999px;
+		background: var(--color-surface);
+		font-size: 0.8125rem;
+		white-space: nowrap;
 	}
 
 	.meta {
