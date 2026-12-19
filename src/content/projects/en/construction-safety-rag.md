@@ -1,7 +1,7 @@
 ---
 title: Construction Safety Assistant RAG
 summary: "A learning project: a RAG assistant for construction safety rules that cites the exact section. Ask in English or Spanish and it answers from the US OSHA rules; ask in Japanese and it answers from Japan's own rules (労働安全衛生規則). It is measured on a test set read only once."
-stack: [Python, PostgreSQL, pgvector, BM25, sentence-transformers, Groq (gpt-oss), LangChain and LlamaIndex (compared), uv, pytest, GitHub Actions]
+stack: [Python, PostgreSQL, pgvector, BM25, sentence-transformers, Groq (gpt-oss), LangChain, LlamaIndex, uv, pytest, GitHub Actions]
 role: Solo developer
 date: "2026-12"
 repo: https://github.com/santinocc/construction-safety-rag

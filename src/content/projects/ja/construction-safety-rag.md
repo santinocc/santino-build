@@ -1,7 +1,7 @@
 ---
 title: 建設安全アシスタントRAG
 summary: "学習プロジェクト：建設安全の規則について、該当する条文を正確に引用して答えるRAGアシスタント。英語かスペイン語で質問すると米国OSHAの規則から、日本語で質問すると日本の規則（労働安全衛生規則）から答えます。一度だけ読むテストセットで評価しました。"
-stack: [Python, PostgreSQL, pgvector, BM25, sentence-transformers, Groq (gpt-oss), LangChain と LlamaIndex（比較用）, uv, pytest, GitHub Actions]
+stack: [Python, PostgreSQL, pgvector, BM25, sentence-transformers, Groq (gpt-oss), LangChain, LlamaIndex, uv, pytest, GitHub Actions]
 role: 個人開発
 date: "2026-12"
 repo: https://github.com/santinocc/construction-safety-rag

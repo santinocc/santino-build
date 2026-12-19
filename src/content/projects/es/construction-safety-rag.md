@@ -1,7 +1,7 @@
 ---
 title: Asistente RAG de seguridad en la construcción
 summary: "Un proyecto de aprendizaje: un asistente RAG sobre las normas de seguridad en la construcción que cita la sección exacta. Si preguntas en inglés o en español, responde con las normas de OSHA de Estados Unidos; si preguntas en japonés, responde con las normas propias de Japón (労働安全衛生規則). Se midió con un conjunto de prueba leído una sola vez."
-stack: [Python, PostgreSQL, pgvector, BM25, sentence-transformers, Groq (gpt-oss), LangChain y LlamaIndex (comparados), uv, pytest, GitHub Actions]
+stack: [Python, PostgreSQL, pgvector, BM25, sentence-transformers, Groq (gpt-oss), LangChain, LlamaIndex, uv, pytest, GitHub Actions]
 role: Desarrollador en solitario
 date: "2026-12"
 repo: https://github.com/santinocc/construction-safety-rag
