@@ -1,5 +1,5 @@
 ---
-title: Construction safety assistant
+title: Construction Safety Assistant RAG
 summary: "A learning project: a RAG assistant for construction safety rules that cites the exact section. Ask in English or Spanish and it answers from the US OSHA rules; ask in Japanese and it answers from Japan's own rules (労働安全衛生規則). It is measured on a test set read only once."
 stack: [Python, PostgreSQL, pgvector, BM25, sentence-transformers, Groq (gpt-oss), LangChain and LlamaIndex (compared), uv, pytest, GitHub Actions]
 role: Solo developer
@@ -8,6 +8,13 @@ repo: https://github.com/santinocc/construction-safety-rag
 cover: ../../../assets/projects/construction-safety-rag-table.png
 coverAlt: "The README table of results for the same questions asked in Spanish and in English. For example, on the dev questions it answered 7 of 8 when it should in both languages, and on the test questions it refused 4 of 4 when it should in both."
 coverCaption: "The same questions asked in Spanish and in English, with the intervals of the Spanish results. The numbers come from the README; the test set was read once."
+gallery:
+  - image: ../../../assets/projects/construction-safety-rag-japanese.png
+    alt: "A terminal: the command csrag ask --jurisdiction jp with a question in Japanese asking how many centimetres wide a scaffold's work floor must be, and the answer in Japanese: at least 40 centimetres, with the source 第563条第1項."
+    caption: "A question in Japanese is answered from Japan's own rules (労働安全衛生規則), with the article it comes from. Real output, shown as text."
+  - image: ../../../assets/projects/construction-safety-rag-agent.png
+    alt: "A terminal: the command csrag agent --verbose asking how high the top rail of a guardrail must be, the answer 42 inches plus or minus 3 inches with the source 1926.502(b)(1), and a last line listing the tools used: search_rules, answer."
+    caption: "The agent searches the rules with a tool, then answers through another; the citation counts only because the search showed that section. Real output, shown as text."
 translationStatus: approved
 ---
 

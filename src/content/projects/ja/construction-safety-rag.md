@@ -1,5 +1,5 @@
 ---
-title: 建設安全アシスタント
+title: 建設安全アシスタントRAG
 summary: "学習プロジェクト：建設安全の規則について、該当する条文を正確に引用して答えるRAGアシスタント。英語かスペイン語で質問すると米国OSHAの規則から、日本語で質問すると日本の規則（労働安全衛生規則）から答えます。一度だけ読むテストセットで評価しました。"
 stack: [Python, PostgreSQL, pgvector, BM25, sentence-transformers, Groq (gpt-oss), LangChain と LlamaIndex（比較用）, uv, pytest, GitHub Actions]
 role: 個人開発
@@ -8,6 +8,13 @@ repo: https://github.com/santinocc/construction-safety-rag
 cover: ../../../assets/projects/construction-safety-rag-table.png
 coverAlt: "同じ質問をスペイン語と英語で聞いた結果のREADMEの表。例えばdevの質問では、答えるべき8問のうち7問に答えたのは両言語とも同じで、testの質問では、断るべき4問をすべて断ったのも両言語とも同じ。"
 coverCaption: "同じ質問をスペイン語と英語で聞いた結果と、スペイン語の結果の信頼区間。数値はREADMEのもので、testセットは一度だけ読みました。"
+gallery:
+  - image: ../../../assets/projects/construction-safety-rag-japanese.png
+    alt: "ターミナル：足場の作業床の幅は何センチメートル以上必要かを日本語で聞くcsrag ask --jurisdiction jpのコマンドと、日本語の回答（40センチメートル以上、出典は第563条第1項）。"
+    caption: "日本語の質問には、日本の規則（労働安全衛生規則）から、根拠の条文つきで答えます。実際の出力をテキストとして表示したものです。"
+  - image: ../../../assets/projects/construction-safety-rag-agent.png
+    alt: "ターミナル：手すりの上桟の高さを聞くcsrag agent --verboseのコマンドと、回答（42インチ±3インチ、出典は1926.502(b)(1)）、使ったツールの一覧（search_rules、answer）。"
+    caption: "エージェントはツールで規則を検索し、別のツールで回答します。引用が有効なのは、検索でその条文が示されたからです。実際の出力をテキストとして表示したものです。"
 translationStatus: draft
 ---
 
