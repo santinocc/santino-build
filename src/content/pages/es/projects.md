@@ -2,12 +2,12 @@
 title: Proyectos
 description: Proyectos de software de Santino Cervera.
 building:
-  - title: Asistente de seguridad en construcción (RAG en Python)
-    summary: Responde preguntas sobre las normas de seguridad en construcción de OSHA (EE. UU.), citando la sección exacta, con un conjunto de evaluaciones.
+  - title: Interfaz de chat para el asistente de seguridad en la construcción (frontend)
+    summary: "Un proyecto de frontend: una interfaz de chat para el asistente de seguridad, con un avatar animado para cada idioma que reacciona a lo que hace el asistente."
 nextUp:
-  - title: Simulador de flota de almacén en C++, parte 1
-    summary: "El núcleo en C++ de un simulador de almacén con varios robots: planificación de rutas con A*, tráfico entre robots, asignación de tareas y un gestor de flota con hilos."
   - title: API CRUD en Ruby on Rails
     summary: Una API CRUD en Ruby on Rails.
+  - title: Servicio en Kotlin
+    summary: "Un servicio en Kotlin con Spring Boot, Redis, JWT y GraphQL."
 translationStatus: draft
 ---
